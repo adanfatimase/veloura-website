@@ -1,0 +1,831 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Veloura Café</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+
+<!-- EmailJS -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<script>
+(function(){
+  emailjs.init("yTODhXqgYfBuL6Kb1"); 
+})();
+</script>
+
+<style>
+.fade-up{animation:fadeUp 1s ease both}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:none}
+}
+
+.scale-hover:hover{transform:scale(1.05)}
+
+.font-heading { font-family: 'Playfair Display', serif; }
+.font-body { font-family: 'Inter', sans-serif; }
+
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:100px;
+}
+
+.slide-in {
+  animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.cart-slide {
+  animation: cartSlide 0.5s ease-out;
+}
+
+@keyframes cartSlide {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+</style>
+
+<script> tailwind.config = { 
+  theme:{
+   extend:{ 
+  colors:{ coffee:'#6F4E37', 
+dark:'#0f0d0b',
+ gold:'#c7a17a' }, 
+ fontFamily:{ heading:['Playfair Display','serif'],
+  body:['Inter','sans-serif'] 
+  }
+   } 
+   }
+    } 
+    </script>
+
+
+</head>
+
+<body class="bg-dark text-white font-body">
+
+<!-- NAVBAR -->
+<nav class="absolute top-6 left-1/2 -translate-x-1/2 z-50
+w-[98%] max-w-6xl rounded-2xl
+bg-black/40 backdrop-blur-xl border border-white/10 shadow-2xl slide-in">
+
+  <div class="px-8 py-4 flex justify-between items-center">
+
+    <!-- LOGO -->
+<div class="flex items-center gap-3 scale-hover transition-transform duration-300">
+  
+  <!-- Logo Image -->
+  <img 
+  src="images/logo00.png" 
+  alt="Veloura Café Logo"
+  class="w-14 h-14 md:w-16 md:h-16 object-contain
+         drop-shadow-[0_0_14px_rgba(199,161,122,0.65)]"
+/>
+
+
+  <!-- Brand Name -->
+  <h1 class="font-heading tracking-[0.35em] text-sm text-white">
+    VELOURA
+  </h1>
+
+</div>
+
+    
+
+    <!-- LINKS -->
+    <ul class="hidden md:flex gap-12 text-xs uppercase tracking-[0.3em]">
+
+      <li class="relative group">
+        <a href="#home" class="text-gray-300 group-hover:text-white transition-colors duration-300">
+          Home
+        </a>
+        <span class="absolute left-1/2 -bottom-2 w-0 h-[1px] bg-gold
+        transition-all duration-500 group-hover:w-6 group-hover:left-0"></span>
+      </li>
+
+      <li class="relative group">
+        <a href="#about" class="text-gray-300 group-hover:text-white transition-colors duration-300">
+          About
+        </a>
+        <span class="absolute left-1/2 -bottom-2 w-0 h-[1px] bg-gold
+        transition-all duration-500 group-hover:w-6 group-hover:left-0"></span>
+      </li>
+
+      <li class="relative group">
+        <a href="#menu" class="text-gray-300 group-hover:text-white transition-colors duration-300">
+          Menu
+        </a>
+        <span class="absolute left-1/2 -bottom-2 w-0 h-[1px] bg-gold
+        transition-all duration-500 group-hover:w-6 group-hover:left-0"></span>
+      </li>
+
+      <li class="relative group">
+        <a href="#blog" class="text-gray-300 group-hover:text-white transition-colors duration-300">
+          Journal
+        </a>
+        <span class="absolute left-1/2 -bottom-2 w-0 h-[1px] bg-gold
+        transition-all duration-500 group-hover:w-6 group-hover:left-0"></span>
+      </li>
+    </ul>
+
+    <!-- CART -->
+    <button onclick="toggleCart()" class="relative group scale-hover transition-transform duration-300">
+      <i data-lucide="shopping-cart"
+      class="w-5 h-5 group-hover:scale-110 transition-transform duration-300"></i>
+      <span id="cartCount"
+      class="absolute -top-2 -right-2 bg-gold text-black text-[10px] px-2 rounded-full fade-in">
+        0
+      </span>
+    </button>
+
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="relative h-screen flex items-center">
+<img src="/images/home-bg.jpeg"
+class="absolute inset-0 w-full h-full object-cover opacity-70">
+
+<div class="absolute inset-0 bg-black/70"></div>
+
+<div class="relative z-10 max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-10 items-center fade-up">
+
+<div>
+<h2 class="text-6xl font-light tracking-wide mb-6">COFFEE<br><span class="font-bold">HEAVEN</span></h2>
+<p class="text-gray-300 max-w-md mb-8">
+Premium beans. Artisan brewing. Luxury café experience.
+</p>
+
+<div class="flex gap-6">
+<button class="border border-gold px-8 py-3 uppercase tracking-wider hover:bg-gold hover:text-black transition-all duration-300 scale-hover">
+Shop Here
+</button>
+<button class="border px-6 py-3 scale-hover transition-transform duration-300">▶</button>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="relative py-36 bg-gradient-to-b from-[#14110f] via-[#191512] to-[#0f0c0a] overflow-hidden">
+
+  <!-- subtle grain -->
+  <div class="absolute inset-0 opacity-10 bg-[url('https://i.imgur.com/7QZ6FJc.png')] bg-repeat"></div>
+
+  <div class="relative max-w-7xl mx-auto px-6">
+
+    <!-- Header -->
+    <div class="text-center mb-24 fade-up">
+      <p class="text-xs tracking-[0.45em] text-[#c7a17a] mb-4 uppercase">
+        About Us
+      </p>
+      <h2 class="text-4xl md:text-5xl font-heading tracking-widest text-[#f3e7d3] mb-6">
+        More Than Just Coffee
+      </h2>
+      <p class="max-w-2xl mx-auto text-gray-400 text-sm leading-relaxed">
+        A place where flavors meet feelings, and every cup tells a story.
+      </p>
+    </div>
+
+    <!-- Editorial Quote -->
+<div class="max-w-4xl mx-auto mb-24 fade-up">
+  <div class="border-l-2 border-[#c7a17a] pl-8">
+    <p class="text-2xl md:text-3xl font-heading text-[#f3e7d3] leading-relaxed">
+      “Coffee is not just brewed here —  
+      it’s slow-crafted, intentional, and meant to be felt.”
+    </p>
+    <p class="mt-4 text-xs tracking-widest text-gray-400 uppercase">
+      The Philosophy
+    </p>
+  </div>
+</div>
+
+
+    <!-- Main Content -->
+    <div class="grid md:grid-cols-2 gap-20 items-center mb-28 fade-up">
+
+      <!-- Left Images -->
+     <div class="grid grid-cols-2 gap-6">
+  <!-- First image -->
+  <div class="relative group overflow-hidden rounded-2xl">
+    <img src="/images/coffee.jpeg"
+         class="h-64 w-full object-cover transition-transform duration-700 group-hover:scale-105">
+    <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
+  </div>
+
+  <!-- Second image with top margin (optional offset) -->
+  <div class="relative group overflow-hidden rounded-2xl mt-10">
+    <img src="images/beans.webp"
+         class="h-64 w-full object-cover transition-transform duration-700 group-hover:scale-105">
+    <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
+  </div>
+
+  <!-- Third image spanning 2 columns -->
+  <div class="relative group overflow-hidden rounded-2xl col-span-2">
+    <img src="images/shop.jpg"
+         class="h-64 w-full object-cover transition-transform duration-700 group-hover:scale-105">
+    <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
+  </div>
+</div>
+
+   
+
+      <!-- Right Content -->
+      <div>
+        <h3 class="text-3xl font-heading tracking-widest text-[#f3e7d3] mb-6">
+          Crafted With Intention
+        </h3>
+
+        <p class="text-gray-300 mb-5 leading-relaxed">
+          We carefully source premium beans from trusted farms and roast them to
+          highlight their natural character. Every detail — from aroma to aftertaste —
+          is thoughtfully refined.
+        </p>
+
+        <p class="text-gray-400 mb-10 leading-relaxed">
+          Our space is designed for comfort, connection, and creativity — whether
+          you’re here to work, unwind, or simply enjoy a perfectly brewed cup.
+        </p>
+
+        <!-- Stats -->
+        <div class="grid grid-cols-3 gap-6 text-center">
+          <div class="bg-white/5 backdrop-blur border border-white/10 rounded-xl p-6">
+            <p class="text-2xl font-heading text-[#c7a17a]">20+</p>
+            <p class="text-xs tracking-widest text-gray-400 mt-1">BLENDS</p>
+          </div>
+          <div class="bg-white/5 backdrop-blur border border-white/10 rounded-xl p-6">
+            <p class="text-2xl font-heading text-[#c7a17a]">5★</p>
+            <p class="text-xs tracking-widest text-gray-400 mt-1">QUALITY</p>
+          </div>
+          <div class="bg-white/5 backdrop-blur border border-white/10 rounded-xl p-6">
+            <p class="text-2xl font-heading text-[#c7a17a]">100%</p>
+            <p class="text-xs tracking-widest text-gray-400 mt-1">PASSION</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Info Row -->
+    <div class="grid md:grid-cols-3 gap-10 fade-up">
+
+      <!-- Location -->
+      <div class="bg-white/5 backdrop-blur border border-white/10 rounded-2xl p-8 text-center">
+        <p class="text-xs tracking-[0.3em] text-gray-400 mb-3 uppercase">Location</p>
+        <p class="text-[#f3e7d3] text-sm">City Center · Main Street</p>
+      </div>
+
+      <!-- Timings -->
+      <div class="bg-white/5 backdrop-blur border border-white/10 rounded-2xl p-8 text-center">
+        <p class="text-xs tracking-[0.3em] text-gray-400 mb-3 uppercase">Opening Hours</p>
+        <p class="text-sm text-gray-300">Mon – Fri · 9AM – 11PM</p>
+        <p class="text-sm text-gray-300">Sat – Sun · 10AM – 12AM</p>
+      </div>
+
+      <!-- Experience -->
+      <div class="bg-white/5 backdrop-blur border border-white/10 rounded-2xl p-8 text-center">
+        <p class="text-xs tracking-[0.3em] text-gray-400 mb-3 uppercase">Experience</p>
+        <p class="text-[#f3e7d3] text-sm">Warm · Modern · Inviting</p>
+      </div>
+
+    </div>
+
+  <!-- Why Choose Us -->
+<div class="mt-32 fade-up" 
+style=
+       "background: linear-gradient(135deg,
+        #F5F5DC 0%,
+        #D2B48C 100%);
+        padding: 4rem 2rem;
+       border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(139, 69, 19, 0.2);"
+     >
+  <h3 class="text-center text-3xl font-heading tracking-widest text-[#5C4033] mb-12" style="font-family: 'Poppins', sans-serif; font-weight: 300;">
+    Why People Love Us
+  </h3>
+
+  <div class="grid md:grid-cols-4 gap-8 text-center">
+    
+    <div class="bg-gradient-to-br from-[#F5F5DC] to-[#D2B48C] backdrop-blur border border-[#8B4513]/20 rounded-2xl p-8 hover:scale-105 transition-transform duration-300 shadow-lg">
+      <svg class="w-12 h-12 mx-auto mb-4 text-[#654321]" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.94-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+      </svg>
+      <p class="text-sm text-[#5C4033] font-medium" style="font-family: 'Poppins', sans-serif;">Signature Blends</p>
+    </div>
+
+    <div class="bg-gradient-to-br from-[#F5F5DC] to-[#D2B48C] backdrop-blur border border-[#8B4513]/20 rounded-2xl p-8 hover:scale-105 transition-transform duration-300 shadow-lg">
+      <svg class="w-12 h-12 mx-auto mb-4 text-[#654321]" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M17 15h2V7c0-1.1-.9-2-2-2H9v2h8v8zM7 17V1H5v4H3c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h5c1.1 0 2-.9 2-2v-2H7v-2h2v-2H7v-2h2V9H7V7h2V5H7V3h2V1H7c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h5c1.1 0 2-.9 2-2v-2H9v2H7z"/>
+      </svg>
+      <p class="text-sm text-[#5C4033] font-medium" style="font-family: 'Poppins', sans-serif;">Calm Atmosphere</p>
+    </div>
+
+    <div class="bg-gradient-to-br from-[#F5F5DC] to-[#D2B48C] backdrop-blur border border-[#8B4513]/20 rounded-2xl p-8 hover:scale-105 transition-transform duration-300 shadow-lg">
+      <svg class="w-12 h-12 mx-auto mb-4 text-[#654321]" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.94-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+      </svg>
+      <p class="text-sm text-[#5C4033] font-medium" style="font-family: 'Poppins', sans-serif;">Work-Friendly</p>
+    </div>
+
+    <div class="bg-gradient-to-br from-[#F5F5DC] to-[#D2B48C] backdrop-blur border border-[#8B4513]/20 rounded-2xl p-8 hover:scale-105 transition-transform duration-300 shadow-lg">
+      <svg class="w-12 h-12 mx-auto mb-4 text-[#654321]" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+      </svg>
+      <p class="text-sm text-[#5C4033] font-medium" style="font-family: 'Poppins', sans-serif;">Warm Service</p>
+    </div>
+
+  </div>
+</div>
+
+  </div>
+
+  <p class="mt-24 text-center text-xs tracking-[0.35em] text-gray-500 uppercase">
+  Designed for moments · Brewed with care
+</p>
+
+</section>
+
+
+<!-- MENU / FEATURED PRODUCTS -->
+<section id="menu" class="py-28 bg-[#0f0d0b] text-white">
+
+  <div class="max-w-6xl mx-auto px-6">
+
+    <p class="text-center text-xs tracking-[0.35em] text-[#c7a17a] mb-3">
+      CHOOSE BEST COFFEE
+    </p>
+    <h2 class="text-center text-4xl font-heading mb-20">
+      Popular Coffee Menu
+    </h2>
+
+    <!-- ================= DRINKS ================= -->
+    <h3 class="text-2xl font-heading mb-10 border-b border-white/10 pb-3 relative fade-up">
+      Drinks
+      <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-[#c7a17a] animate-slideRight"></span>
+    </h3>
+
+    <div id="drinks" class="grid md:grid-cols-2 gap-8 mb-20"></div>
+
+    <!-- ================= DESSERTS ================= -->
+    <h3 class="text-2xl font-heading mb-10 border-b border-white/10 pb-3 relative fade-up">
+      Desserts
+      <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-[#c7a17a] animate-slideRight"></span>
+    </h3>
+
+    <div id="desserts" class="grid md:grid-cols-2 gap-8"></div>
+
+  </div>
+
+</section>
+
+<!-- ================= ANIMATIONS & HOVER ================= -->
+<style>
+  /* Fade-in on scroll */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  @keyframes slideRight {
+    to { width: 100%; }
+  }
+  .animate-slideRight {
+    animation: slideRight 1s forwards;
+  }
+
+  /* Premium hover effect for menu items */
+  .menu-item {
+    transition: all 0.4s ease;
+    background: rgba(255,255,255,0.02);
+  }
+  .menu-item:hover {
+    transform: translateX(4px) translateY(-2px);
+    background: rgba(255,255,255,0.05);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+  }
+
+  .menu-item span.price {
+    transition: all 0.3s ease;
+  }
+  .menu-item:hover span.price {
+    color: #fcd77f;
+    transform: scale(1.1);
+  }
+</style>
+
+<script>
+  // Product data
+  const products = {
+    cappuccino: { title: "Cappuccino", desc: "Rich espresso blended with steamed milk & foam.", image: "images/cappuccino.jpeg", price: 6.99, type: "drink" },
+    hotchocolate: { title: "Hot Chocolate", desc: "Thick, warm & comforting cocoa.", image: "images/chocolate.jpeg", price: 5.49, type: "drink" },
+    matcha: { title: "Matcha Latte", desc: "Smooth Japanese green tea blend.", image: "/images/matcha.jpeg", price: 6.49, type: "drink" },
+    mint: { title: "Mint Margarita", desc: "Fresh mint & lemon chilled drink.", image: "/images/mint.jpeg", price: 4.99, type: "drink" },
+    nutella: { title: "Nutella Brownie", desc: "Soft brownie filled with Nutella.", image: "/images/nutella.jpg", price: 4.99, type: "dessert" },
+    lava: { title: "Lava Cake", desc: "Warm chocolate cake with molten center.", image: "/images/lava.jpeg", price: 5.99, type: "dessert" },
+    cheesecake: { title: "Classic Cheesecake", desc: "Creamy texture with berry topping.", image: "/images/cheese.jpeg", price: 5.49, type: "dessert" },
+    hershey: { title: "Hershey Chocolate Cake", desc: "Served with alot of chocolate and with what you want more", image: "/images/hershey.jpeg", price: 8.00, type: "dessert" }
+  };
+
+  // Render items
+  function renderMenu() {
+    const drinksContainer = document.getElementById('drinks');
+    const dessertsContainer = document.getElementById('desserts');
+
+    Object.entries(products).forEach(([key, product]) => {
+      const item = document.createElement('a');
+      item.href = `product.html?item=${key}`; // use key for URL
+      item.className = "menu-item flex justify-between gap-6 items-start group p-4 rounded-xl fade-up";
+
+      item.innerHTML = `
+        <div class="flex gap-6 items-start">
+          <img src="${product.image}" alt="${product.title}" class="w-24 h-24 object-cover rounded-lg transition-transform duration-300 group-hover:scale-105">
+          <div>
+            <h4 class="font-semibold text-lg transition-colors duration-300 group-hover:text-[#c7a17a]">${product.title}</h4>
+            <p class="text-sm text-gray-400">${product.desc}</p>
+          </div>
+        </div>
+        <span class="price text-[#c7a17a] font-semibold">$${product.price.toFixed(2)}</span>
+      `;
+
+      if(product.type === "drink") drinksContainer.appendChild(item);
+      else dessertsContainer.appendChild(item);
+    });
+  }
+
+  renderMenu();
+
+  // Scroll fade-in animation
+  const faders = document.querySelectorAll('.fade-up');
+  const appearOptions = { threshold: 0.2, rootMargin: "0px 0px -50px 0px" };
+  const appearOnScroll = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if(!entry.isIntersecting) return;
+      entry.style.opacity = 1;
+      entry.style.transform = 'translateY(0)';
+      observer.unobserve(entry);
+    });
+  }, appearOptions);
+  faders.forEach(fader => appearOnScroll.observe(fader));
+</script>
+
+
+<!-- CONTACT PAGE -->
+<!-- CONTACT -->
+<section id="contact"
+class="relative py-32 overflow-hidden fade-up">
+
+  <!-- Background Image -->
+  <div class="absolute inset-0">
+    <img src="/images/contact-bg.jpg"
+         class="w-full h-full object-cover">
+  </div>
+
+  <!-- Dark Overlay -->
+  <div class="absolute inset-0 bg-[#0f0d0b]/80 backdrop-blur-[2px]"></div>
+
+  <!-- Content -->
+  <div class="relative max-w-5xl mx-auto px-6">
+
+    <!-- Main Card -->
+    <div class="bg-black/40 backdrop-blur-xl border border-white/10 
+                rounded-3xl shadow-[0_40px_120px_rgba(0,0,0,0.7)] p-14">
+
+      <!-- Heading -->
+      <div class="text-center mb-16">
+        <p class="text-xs tracking-[0.45em] text-gold mb-4 uppercase">
+          Veloura Café
+        </p>
+        <h2 class="text-4xl md:text-5xl font-heading tracking-widest text-[#f3e7d3]">
+          Get In Touch
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-16">
+
+        <!-- LEFT INFO -->
+        <div>
+          <h3 class="text-2xl font-heading text-[#f3e7d3] mb-6">
+            Visit or Write Us
+          </h3>
+
+          <p class="text-gray-300 leading-relaxed mb-8">
+            Whether it’s feedback, a collaboration, or just a quiet hello —
+            we’d love to hear from you.
+          </p>
+
+          <div class="space-y-4 text-sm">
+            <p class="flex items-center gap-3 text-gray-200">
+              <i data-lucide="phone" class="w-4 h-4 text-gold"></i>
+              +92 300 1234567
+            </p>
+
+            <p class="flex items-center gap-3 text-gray-200">
+              <i data-lucide="mail" class="w-4 h-4 text-gold"></i>
+              hello@velouracafe.com
+            </p>
+
+            <p class="flex items-center gap-3 text-gray-200">
+              <i data-lucide="map-pin" class="w-4 h-4 text-gold"></i>
+              Lahore, Pakistan
+            </p>
+          </div>
+        </div>
+
+        <!-- RIGHT FORM -->
+        <div>
+          <form id="contactForm" class="space-y-5">
+
+            <input type="text" name="user_name" placeholder="Your Name"
+              class="w-full px-5 py-3 bg-black/40 border border-white/20 
+                     rounded-xl placeholder-gray-400 text-white 
+                     focus:outline-none focus:border-gold transition">
+
+            <input type="email" name="user_email" placeholder="Email Address"
+              class="w-full px-5 py-3 bg-black/40 border border-white/20 
+                     rounded-xl placeholder-gray-400 text-white 
+                     focus:outline-none focus:border-gold transition">
+
+            <textarea rows="4"  name="message" placeholder="Write your message..."
+              class="w-full px-5 py-3 bg-black/40 border border-white/20 
+                     rounded-xl placeholder-gray-400 text-white 
+                     focus:outline-none focus:border-gold transition"></textarea>
+
+            <button type="submit"
+              class="w-full bg-gold text-black py-3 rounded-xl 
+                     font-semibold tracking-widest 
+                     hover:bg-white transition-all duration-300">
+              SEND MESSAGE
+            </button>
+
+          </form>
+        </div>
+
+      </div>
+
+      <!-- Divider -->
+      <div class="my-16 border-t border-white/10"></div>
+
+      <!-- MAP -->
+      <div class="rounded-2xl overflow-hidden border border-white/10 shadow-lg">
+        <iframe
+          class="w-full h-72 grayscale contrast-125"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3430.315780828885!2d73.0479!3d30.7333!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3918a3f4a9d3f123%3A0x1234567890abcdef!2sLahore!5e0!3m2!1sen!2s!4v1699999999999"
+          loading="lazy"
+          allowfullscreen="">
+        </iframe>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+<!-- BLOG -->
+<section id="blog"
+class="relative py-36 bg-gradient-to-b from-[#14110f] via-[#191512] to-[#14110f] overflow-hidden fade-up">
+
+<!-- subtle grain / coffee texture -->
+<div class="absolute inset-0 opacity-[0.07] bg-[url('https://i.imgur.com/7QZ6FJc.png')] bg-repeat"></div>
+
+<div class="relative max-w-6xl mx-auto px-6 text-center">
+
+  <!-- Floating label -->
+  <span class="inline-block mb-6 text-xs tracking-[0.4em] text-[#e8d2b3]/70">
+    V E L O U R A · J O U R N A L
+  </span>
+
+  <!-- Heading -->
+  <h3 class="text-4xl md:text-6xl font-heading tracking-widest text-[#e8d2b3] mb-10">
+    OUR BLOG
+  </h3>
+
+  <!-- Description -->
+  <p class="text-gray-300 max-w-3xl mx-auto leading-relaxed font-body mb-16">
+    Where coffee meets creativity.  
+    A journal brewed with passion, stories, and moments that linger —
+    just like your favorite cup.
+  </p>
+
+  <!-- BLOG CARDS -->
+  <div class="grid md:grid-cols-3 gap-10 text-left">
+
+    <!-- Card 1 -->
+    <div class="group bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-8
+    hover:-translate-y-2 transition-all duration-500 scale-hover">
+      <span class="text-xs tracking-widest text-[#e8d2b3]">BREW GUIDE</span>
+      <h4 class="font-heading text-xl text-white mt-3 mb-4">
+        The Art of Perfect Brewing
+      </h4>
+      <p class="text-sm text-gray-400 leading-relaxed">
+        From grind size to water temperature — discover how small details
+        transform a simple cup into an experience.
+      </p>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="group bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-8
+    hover:-translate-y-2 transition-all duration-500 md:translate-y-6 scale-hover">
+      <span class="text-xs tracking-widest text-[#e8d2b3]">COFFEE CULTURE</span>
+      <h4 class="font-heading text-xl text-white mt-3 mb-4">
+        Stories Behind Every Bean
+      </h4>
+      <p class="text-sm text-gray-400 leading-relaxed">
+        Travel through origins, traditions, and the culture that gives
+        coffee its soul.
+      </p>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="group bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-8
+    hover:-translate-y-2 transition-all duration-500 scale-hover">
+      <span class="text-xs tracking-widest text-[#e8d2b3]">VEL OURA LIFE</span>
+      <h4 class="font-heading text-xl text-white mt-3 mb-4">
+  Moments That Matter
+</h4>
+<p class="text-sm text-gray-400 leading-relaxed">
+  Step into our world . A look behind the scenes at the passion, the people, and the craft.
+</p>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer-bg border-t border-white/10 py-20 text-gray-400 text-sm fade-up">
+<div class="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-12">
+
+<div>
+<h4 class="text-white tracking-widest mb-4 font-heading">VELOURA</h4>
+<p class="leading-relaxed font-body">
+Luxury coffee crafted from the finest beans, designed to elevate your everyday moments. ☕
+</p>
+</div>
+
+<div>
+<h5 class="text-white mb-4 uppercase tracking-wider font-heading">Company</h5>
+<p><a href="#about" class="hover:text-gold transition-colors duration-300">About</a></p>
+<p><a href="#menu" class="hover:text-gold transition-colors duration-300">Menu</a></p>
+<p><a href="#shop" class="hover:text-gold transition-colors duration-300">Shop</a></p>
+<p><a href="#blog" class="hover:text-gold transition-colors duration-300">Blog</a></p>
+</div>
+
+<div>
+<h5 class="text-white mb-4 uppercase tracking-wider font-heading">Support</h5>
+<p><a href="#" class="hover:text-gold transition-colors duration-300">FAQs</a></p>
+<p><a href="#" class="hover:text-gold transition-colors duration-300">Privacy Policy</a></p>
+<p><a href="#" class="hover:text-gold transition-colors duration-300">Terms & Conditions</a></p>
+</div>
+
+<div>
+<h5 class="text-white mb-4 uppercase tracking-wider font-heading">Newsletter</h5>
+<p class="mb-4 font-body">Subscribe for offers & updates</p>
+<input type="email" placeholder="Your email"
+class="w-full bg-white/5 border border-white/20 px-4 py-2 mb-3 rounded-lg focus:outline-none focus:border-gold transition-colors duration-300">
+<button class="w-full border border-gold py-2 rounded-lg hover:bg-gold hover:text-black transition-all duration-300 scale-hover">
+Subscribe
+</button>
+</div>
+
+</div>
+
+<div class="border-t border-white/10 mt-16 pt-6 text-center text-xs font-body">
+© 2026 Veloura Café — Crafted with elegance ☕
+</div>
+</footer>
+
+<div id="cartDrawer" class="fixed inset-0 z-[100] hidden">
+  <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="toggleCart()"></div>
+  <div class="absolute right-0 top-0 h-full w-full max-w-md bg-[#14110f] p-8 shadow-2xl cart-slide">
+    <div class="flex justify-between items-center mb-10">
+      <h3 class="font-heading text-2xl tracking-widest">YOUR ORDER</h3>
+      <button onclick="toggleCart()" class="text-gray-400 hover:text-white">✕</button>
+    </div>
+    
+    <div id="cartItems" class="space-y-6 overflow-y-auto max-h-[60vh] mb-8">
+      <p class="text-gray-500 text-center font-body">Your tray is empty.</p>
+    </div>
+
+    <div class="border-t border-white/10 pt-6">
+      <div class="flex justify-between text-xl font-heading mb-8">
+        <span>TOTAL</span>
+        <span id="cartTotal">$0.00</span>
+      </div>
+      <button id="checkoutBtn" class="w-full bg-gold text-black py-4 font-bold tracking-widest hover:bg-white transition-colors duration-300">
+  CHECKOUT
+</button>
+
+    </div>
+  </div>
+</div>
+
+<script>
+
+lucide.createIcons();
+
+let cart = JSON.parse(localStorage.getItem("velouraCart")) || [];
+
+const cartCount = document.getElementById('cartCount');
+const cartDrawer = document.getElementById('cartDrawer');
+const cartItems = document.getElementById('cartItems');
+const cartTotal = document.getElementById('cartTotal');
+
+function toggleCart() {
+  cartDrawer.classList.toggle('hidden');
+}
+
+function updateCart() {
+
+  cartCount.innerText = cart.length;
+
+  if (cart.length === 0) {
+    cartItems.innerHTML = '<p class="text-gray-500 text-center font-body">Your tray is empty.</p>';
+    cartTotal.innerText = '$0.00';
+    return;
+  }
+
+  cartItems.innerHTML = cart.map((item, index) => `
+    <div class="flex justify-between items-center bg-white/5 p-4 rounded-lg fade-in">
+      <div>
+        <h4 class="font-heading text-sm tracking-widest">${item.name.toUpperCase()}</h4>
+        <p class="text-gold text-xs">$${item.price.toFixed(2)}</p>
+      </div>
+      <button onclick="removeItem(${index})"
+      class="text-gray-500 hover:text-red-400 text-xs">REMOVE</button>
+    </div>
+  `).join('');
+
+  const total = cart.reduce((sum, item) => sum + item.price, 0);
+  cartTotal.innerText = `$${total.toFixed(2)}`;
+
+  localStorage.setItem("velouraCart", JSON.stringify(cart));
+}
+
+function removeItem(index) {
+  cart.splice(index, 1);
+  updateCart();
+}
+
+const urlParams = new URLSearchParams(window.location.search);
+if(urlParams.get("openCart") === "true"){
+  toggleCart();
+}
+
+updateCart();
+
+document.getElementById('checkoutBtn').addEventListener('click', () => {
+
+  if(cart.length === 0){
+    alert("Your tray is empty! Add some coffee first ☕");
+    return;
+  }
+
+  window.location.href = "checkout.html";
+
+});
+
+
+</script>
+
+<script>
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  emailjs.send("service_m10ylpa", "template_gex0tf8", {
+    user_name: this.user_name.value,
+    user_email: this.user_email.value,
+    message: this.message.value
+  })
+  .then(function() {
+    alert("Message Sent Successfully ☕✨");
+    document.getElementById("contactForm").reset();
+  }, function(error) {
+    alert("Failed to send message ❌");
+    console.log(error);
+  });
+
+});
+</script>
+
+</body>
+</html>
